@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: mkdir _site && cp -r index.html stijl.css privacy account-verwijderen _site/
+      - run: mkdir _site && cp -r index.html 404.html stijl.css privacy account-verwijderen app _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
