@@ -1,4 +1,4 @@
-# Zet de website (privacyverklaring, account verwijderen) online via GitHub Pages.
+# Zet de website (privacyverklaring, account verwijderen, handleiding) online via GitHub Pages.
 # Eerst aanzetten: Settings > Pages > Source: GitHub Actions.
 name: Website
 
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: mkdir _site && cp -r index.html 404.html stijl.css privacy account-verwijderen app _site/
+      - run: mkdir _site && cp -r index.html 404.html stijl.css privacy account-verwijderen handleiding app _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
