@@ -9,3 +9,9 @@ Openbare webpagina's van de app Samenrijden, online via GitHub Pages:
 - Account verwijderen: https://www.samenrijden.eu/account-verwijderen/
 
 Elke wijziging op `main` wordt automatisch gepubliceerd (workflow `Website`).
+
+## Google Play-knop aanzetten
+
+De officiële badge "Ontdek het op Google Play" staat al klaar op de homepage en in de handleiding, maar is verborgen.
+Zet in `winkels.js` `googlePlay: false` op `true` (kan op GitHub met het potloodje) en commit op `main`.
+Voor iOS later: vul in `winkels.js` bij `appStore` de App Store-link in.
