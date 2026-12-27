@@ -4,7 +4,7 @@
 // en commit dat op main. Na een paar minuten staat de officiële badge op de site
 // (homepage en handleiding). Voor iOS later: zet appStore op de App Store-link.
 var WINKELS = {
-  googlePlay: false,
+  googlePlay: true,
   appStore: "" // bijvoorbeeld "https://apps.apple.com/nl/app/samenrijden/id1234567890"
 };
 
