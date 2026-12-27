@@ -1,10 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- viewport-fit=cover: dan geeft de iPhone de ruimte rond de balk onderin door (safe area). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>Samenrijden</title>
+    <meta name="description" content="De app voor carpoolclubs: ritten plannen, kilometers eerlijk verdelen en afkopen samen regelen." />
+    <!-- Zet op beginscherm: eigen icoon en naam, en zonder adresbalk. De paden bevatten experiments.baseUrl (/app). -->
+    <link rel="manifest" href="/app/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/app/iconen/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Samenrijden" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -15,6 +23,10 @@
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
+        /* Liggend: niet achter de camera-uitsparing. */
+        box-sizing: border-box;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
       }
       /* These styles make the root element full-height */
       #root {
@@ -26,10 +38,9 @@
   <link rel="icon" href="/app/favicon.ico"/></head>
 
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <noscript>Zet JavaScript aan om Samenrijden te gebruiken.</noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-ac21ac4ed06c488933b7fd961cf7202e.js" defer></script><script src="/app/_expo/static/js/web/__common-8e005918d204a9c443a9ffd6ff43a2af.js" defer></script><script src="/app/_expo/static/js/web/entry-8177d0a0d955ff6eb8e755e511937c9a.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-ac21ac4ed06c488933b7fd961cf7202e.js" defer></script><script src="/app/_expo/static/js/web/__common-8614133b066f7186b94b9a7275d7e859.js" defer></script><script src="/app/_expo/static/js/web/entry-3fb1d1ea41b7e206885bd0c3529c1b9d.js" defer></script>
 </body>
 </html>
