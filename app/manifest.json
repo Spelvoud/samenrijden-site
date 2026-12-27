@@ -1,0 +1,17 @@
+{
+  "id": "/app/",
+  "name": "Samenrijden",
+  "short_name": "Samenrijden",
+  "description": "De app voor carpoolclubs: ritten plannen, kilometers eerlijk verdelen en afkopen samen regelen.",
+  "lang": "nl",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#1F7A5A",
+  "theme_color": "#1F7A5A",
+  "icons": [
+    { "src": "/app/iconen/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app/iconen/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app/iconen/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
