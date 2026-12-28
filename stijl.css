@@ -36,3 +36,11 @@ h2[id], h3[id] { scroll-margin-top: 16px; }
 .badge-play img { height: 60px; width: auto; }
 .badge-apple img { height: 40px; width: auto; margin: 10px; }
 .winkels .handelsmerk { color: var(--zacht); font-size: .75rem; margin: .2em 0 0; }
+
+/* Uitnodigingspagina */
+[hidden] { display: none !important; }
+.uitnodigingscode { background: var(--vlak); border-radius: 8px; padding: .8em 1.1em; }
+.uitnodigingscode span { display: block; color: var(--zacht); }
+.uitnodigingscode strong { font-size: 1.7rem; letter-spacing: .08em; }
+.knop { display: block; max-width: 360px; padding: .75em 1.1em; border: 2px solid #1a7f5a; border-radius: 10px; background: #1a7f5a; color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+.knop.tweede { background: transparent; color: var(--accent); }
