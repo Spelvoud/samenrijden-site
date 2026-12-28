@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Je bent uitgenodigd voor een carpoolclub">
+<meta property="og:description" content="Open de link om lid te worden in Samenrijden.">
+<title>Uitnodiging · Samenrijden</title>
+<link rel="stylesheet" href="../stijl.css">
+</head>
+<body>
+<main>
+<h1 data-en="You are invited to a carpool club">Je bent uitgenodigd voor een carpoolclub</h1>
+<p data-en="Samenrijden plans who drives to work and keeps track of the kilometres fairly.">Samenrijden plant wie er naar het werk rijdt en houdt de kilometers eerlijk bij.</p>
+
+<div id="met-code" hidden>
+<p class="uitnodigingscode"><span data-en="Your invitation code">Je uitnodigingscode</span><strong id="code"></strong></p>
+<p><a class="knop" id="open-app" href="../app/" hidden data-en="Open in the Android app">Open in de Android-app</a></p>
+<p><a class="knop" id="open-web" href="../app/" data-en="Join in your browser">Lid worden in je browser</a></p>
+<p id="hulp-android" hidden data-en="Don't have the app yet? Install it first and then open this link again. Or join in your browser: your account works in both.">Heb je de app nog niet? Installeer hem eerst en open daarna deze link opnieuw. Of word lid in je browser: je account werkt op beide.</p>
+<p data-en="No account yet? You can create one right there. After that you can join straight away.">Nog geen account? Dat maak je daar meteen aan. Daarna kun je direct lid worden.</p>
+</div>
+
+<div id="zonder-code">
+<p data-en="This link has no valid invitation code. Ask your clubmate to share the invitation again.">In deze link staat geen geldige uitnodigingscode. Vraag je clubgenoot om de uitnodiging opnieuw te delen.</p>
+</div>
+
+<p id="hulp-iphone" hidden><span data-en="On an iPhone you use Samenrijden in the browser.">Op de iPhone gebruik je Samenrijden in de browser.</span> <a href="../handleiding/#iphone" data-en="How to add it to your Home Screen (in Dutch)">Zo zet je het als app op je beginscherm</a>.</p>
+
+<footer>Samenrijden · <a href="../">Home</a> · <a href="../handleiding/" data-en="Manual (in Dutch)">Handleiding</a> · <a href="../privacy/" data-en="Privacy policy (in Dutch)">Privacyverklaring</a></footer>
+</main>
+<script>
+(function () {
+  var toon = function (id, aan) { document.getElementById(id).hidden = !aan; };
+
+  // Wie de browser niet op Nederlands heeft staan, krijgt Engels.
+  if (!/^nl\b/i.test(navigator.language || "nl")) {
+    document.documentElement.lang = "en";
+    document.title = "Invitation · Samenrijden";
+    document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.dataset.en; });
+  }
+
+  var android = /Android/i.test(navigator.userAgent);
+  // Een iPad doet zich voor als Mac, maar heeft wel een aanraakscherm.
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  toon("hulp-iphone", apple);
+
+  // Zelfde regel als codeUitLink() in de app.
+  var code = (new URLSearchParams(location.search).get("code") || "").replace(/\s/g, "").toUpperCase();
+  if (!/^[A-Z0-9]{6,12}$/.test(code)) return;
+
+  toon("met-code", true);
+  toon("zonder-code", false);
+  document.getElementById("code").textContent = code;
+  document.getElementById("open-web").href = "../app/club/lid-worden?code=" + code;
+  if (android) {
+    // Opent de app; staat die er niet op, dan gaat de browser naar Google Play.
+    var play = "https://play.google.com/store/apps/details?id=nl.samenrijden.app";
+    document.getElementById("open-app").href = "intent://club/lid-worden?code=" + code +
+      "#Intent;scheme=samenrijden;package=nl.samenrijden.app;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+    document.getElementById("open-web").classList.add("tweede");
+    toon("open-app", true);
+    toon("hulp-android", true);
+  }
+})();
+</script>
+</body>
+</html>
